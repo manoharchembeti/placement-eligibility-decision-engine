@@ -10,7 +10,6 @@ public class Main {
 
         Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
         Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026);
-        EligibilityRule[] rules = { new PercentageRule(), new BacklogRule(), new GraduationYearRule() };
 
         System.out.println("===========================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
@@ -21,16 +20,8 @@ public class Main {
         System.out.println("Company: " + job.getCompany());
         System.out.println("Role: " + job.getRole());
         System.out.println();
-        boolean eligible = true;
-        for (int i = 0; i < rules.length; i++) {
-            boolean isPass = rules[i].check(candidate, job);
-            System.out.println(rules[i].getRuleName() + " : " + (isPass ? "PASS" : "Fail"));
-            if (!isPass) {
-                eligible = false;
-
-            }
-
-        }
+        EligibilityChecker checker = new EligibilityChecker();
+        boolean eligible = checker.evaluate(candidate, job);
 
         System.out.println("Final Result : " + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
         System.out.println("===========================");
