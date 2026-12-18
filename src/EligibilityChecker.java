@@ -2,7 +2,8 @@ public class EligibilityChecker {
     EligibilityRule[] rules;
 
     public EligibilityChecker() {
-        rules = new EligibilityRule[] { new PercentageRule(),
+        rules = new EligibilityRule[] {
+                new PercentageRule(),
                 new BacklogRule(),
                 new GraduationYearRule(),
                 new SkillsRule()
